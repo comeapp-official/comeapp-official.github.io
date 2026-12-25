@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Come App Open-Source Tools — Local Come.apk SHA-256 Verifier &amp; T20 Fantasy Points Calculator</title>
+  <meta name="description" content="Browser-local SHA-256 integrity verifier for Come.apk v1.14 and interactive T20 / IPL fantasy cricket points calculator maintained by Come App (come.app).">
+  <link rel="canonical" href="https://comeapp-official.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Come App Open-Source Tools — APK Verifier &amp; T20 Points Calculator">
+  <meta property="og:description" content="Verify Come.apk v1.14 SHA-256 checksums locally in your browser without uploading files, and calculate T20 / IPL fantasy cricket points.">
+  <meta property="og:url" content="https://comeapp-official.github.io/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Come App Verification & T20 Scoring Tools",
+    "url": "https://comeapp-official.github.io/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "description": "Browser-local SHA-256 verifier for Come.apk v1.14 and interactive T20 / IPL fantasy cricket points calculator.",
+    "isAccessibleForFree": true,
+    "publisher": {
+      "@type": "Organization",
+      "name": "Come App",
+      "url": "https://come.app/",
+      "sameAs": [
+        "https://github.com/comeapp-official",
+        "https://www.instagram.com/come.com_india/",
+        "https://t.me/ComeSportsFantasyOfficial/1"
+      ]
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --border: #d0d7de;
+      --ink: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --ok-bg: #dafbe1;
+      --ok-ink: #116329;
+      --bad-bg: #ffebe9;
+      --bad-ink: #cf222e;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+    .brand span { color: var(--muted); font-weight: 400; font-size: 0.92rem; margin-left: 6px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.92rem; }
+    .hero { padding: 34px 0 18px; }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.25; }
+    .hero p { margin: 0; color: var(--muted); max-width: 740px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill {
+      display: inline-block;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin: 20px 0;
+    }
+    section.card h2 { margin: 0 0 6px; font-size: 1.32rem; }
+    .lead { margin: 0 0 18px; color: var(--muted); font-size: 0.95rem; }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .spec-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .spec-box dt { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .spec-box dd { margin: 4px 0 0; font-family: var(--mono); font-size: 0.88rem; word-break: break-all; }
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 26px 16px;
+      text-align: center;
+      background: #fbfcfd;
+      transition: border-color 0.15s, background 0.15s;
+      cursor: pointer;
+    }
+    .dropzone.dragover { border-color: var(--accent); background: var(--accent-soft); }
+    .dropzone input { display: none; }
+    .btn {
+      display: inline-block;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn:hover { opacity: 0.92; text-decoration: none; }
+    .status-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: none;
+      font-size: 0.92rem;
+    }
+    .status-box.ok { display: block; background: var(--ok-bg); border-color: #4ac26b; color: var(--ok-ink); }
+    .status-box.bad { display: block; background: var(--bad-bg); border-color: #ff8182; color: var(--bad-ink); }
+    .status-box code { font-family: var(--mono); word-break: break-all; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; color: var(--muted); }
+    label.field input, label.field select {
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: #fff;
+    }
+    .result-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+    }
+    .total-pts { font-size: 1.7rem; font-weight: 700; color: var(--ink); }
+    .breakdown { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.88rem; color: var(--muted); }
+    .breakdown b { color: var(--ink); }
+    table.links-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    table.links-table th, table.links-table td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    table.links-table th { color: var(--muted); font-weight: 600; font-size: 0.84rem; }
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 32px;
+      padding: 22px 0 36px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer .foot-links { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">Come App Open-Source Tools <span>comeapp-official</span></div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#apk-verify">APK SHA-256 Verifier</a>
+        <a href="#points-calc">T20 Points Calculator</a>
+        <a href="#references">Official References</a>
+        <a href="https://github.com/comeapp-official">GitHub Org</a>
+        <a href="https://come.app/">come.app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <h1>Open-Source Verification &amp; Cricket Scoring Tools</h1>
+      <p>
+        Zero-upload browser utilities maintained alongside the public repositories of
+        <a href="https://come.app/">Come App (come.app)</a>. Verify an Android <code>Come.apk</code>
+        installer locally with Web Crypto API, or test standard T20 / IPL fantasy cricket scoring rules in real time.
+      </p>
+      <div class="pill-row">
+        <span class="pill">100% Client-Side (No File Uploads)</span>
+        <span class="pill">Official Manifest: Come.apk v1.14</span>
+        <span class="pill">MIT Licensed Open Source</span>
+      </div>
+    </div>
+
+    <section class="card" id="apk-verify">
+      <h2>1. Local <code>Come.apk</code> SHA-256 Verifier</h2>
+      <p class="lead">
+        Drop or select your downloaded <code>Come.apk</code> to check its exact byte size, ZIP/APK header, and
+        <code>SHA-256</code> digest entirely inside your browser. Official package notes and download instructions live at
+        <a href="https://come.app/app/">come.app/app/</a>, and command-line verifiers are published in
+        <a href="https://github.com/comeapp-official/come-apk-verify">comeapp-official/come-apk-verify</a>.
+      </p>
+
+      <dl class="spec-grid">
+        <div class="spec-box"><dt>Official File</dt><dd>Come.apk (v1.14)</dd></div>
+        <div class="spec-box"><dt>Exact Byte Size</dt><dd>3,341,020 bytes (3.19 MB)</dd></div>
+        <div class="spec-box"><dt>Expected SHA-256</dt><dd>ab4200ba081f53a1f2db32cf59dc6bc5045626a1b25264283dc8023b4122178c</dd></div>
+      </dl>
+
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Select Come.apk file to verify">
+        <input type="file" id="apkInput" accept=".apk,application/vnd.android.package-archive">
+        <p style="margin:0 0 10px;font-weight:600;">Drop <code>Come.apk</code> here or click to pick a local file</p>
+        <span class="btn primary">Choose Local APK File</span>
+        <p style="margin:10px 0 0;font-size:0.84rem;color:var(--muted);">Computed locally via Web Crypto API — your file never leaves your device.</p>
+      </div>
+
+      <div id="verifyResult" class="status-box" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="points-calc">
+      <h2>2. T20 / IPL Fantasy Cricket Points Calculator</h2>
+      <p class="lead">
+        Interactive scoring engine matching the standardized JSON rules in
+        <a href="https://github.com/comeapp-official/ipl-fantasy-scoring">comeapp-official/ipl-fantasy-scoring</a>.
+        Read the scoring guide at <a href="https://come.app/fantasy-cricket/points/">come.app/fantasy-cricket/points/</a>
+        and IPL matchday guidance at <a href="https://come.app/ipl/">come.app/ipl/</a>.
+      </p>
+
+      <div class="preset-row">
+        <button type="button" class="btn" data-preset="opener">Preset: Opener 54 (30)</button>
+        <button type="button" class="btn" data-preset="pacer">Preset: Pacer 3/22 (4.0)</button>
+        <button type="button" class="btn" data-preset="allrounder">Preset: All-Rounder 28 &amp; 2/27</button>
+        <button type="button" class="btn" data-preset="reset">Reset</button>
+      </div>
+
+      <div class="calc-grid">
+        <label class="field">Role
+          <select id="role">
+            <option value="BAT">BAT (Batter)</option>
+            <option value="WK">WK (Wicket-Keeper)</option>
+            <option value="AR">AR (All-Rounder)</option>
+            <option value="BOWL">BOWL (Bowler)</option>
+          </select>
+        </label>
+        <label class="field">Multiplier
+          <select id="mult">
+            <option value="1">Normal (1x)</option>
+            <option value="2">Captain (2x)</option>
+            <option value="1.5">Vice-Captain (1.5x)</option>
+          </select>
+        </label>
+        <label class="field">Runs <input type="number" id="runs" min="0" value="54"></label>
+        <label class="field">Balls Faced <input type="number" id="balls" min="0" value="30"></label>
+        <label class="field">Fours (4s) <input type="number" id="fours" min="0" value="5"></label>
+        <label class="field">Sixes (6s) <input type="number" id="sixes" min="0" value="3"></label>
+        <label class="field">Wickets <input type="number" id="wickets" min="0" value="0"></label>
+        <label class="field">LBW / Bowled <input type="number" id="lbw" min="0" value="0"></label>
+        <label class="field">Overs (e.g. 3.4) <input type="number" id="overs" min="0" step="0.1" value="0"></label>
+        <label class="field">Runs Conceded <input type="number" id="conceded" min="0" value="0"></label>
+        <label class="field">Maiden Overs <input type="number" id="maidens" min="0" value="0"></label>
+        <label class="field">Catches <input type="number" id="catches" min="0" value="1"></label>
+        <label class="field">Stumpings <input type="number" id="stumpings" min="0" value="0"></label>
+        <label class="field">Direct Run-Outs <input type="number" id="roDirect" min="0" value="0"></label>
+      </div>
+
+      <div class="result-bar">
+        <div>
+          <div style="font-size:0.82rem;color:var(--muted);">Total Fantasy Points</div>
+          <div class="total-pts" id="totalPts">91</div>
+        </div>
+        <div class="breakdown" id="breakdownText"></div>
+      </div>
+    </section>
+
+    <section class="card" id="references">
+      <h2>3. Official Come App References &amp; Repositories</h2>
+      <table class="links-table">
+        <thead>
+          <tr><th>Resource</th><th>Destination</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Official Portal</td>
+            <td><a href="https://come.app/">https://come.app/</a></td>
+            <td>Primary home for Come App fantasy cricket in India.</td>
+          </tr>
+          <tr>
+            <td>Official APK Guide</td>
+            <td><a href="https://come.app/app/">https://come.app/app/</a></td>
+            <td>Come.apk v1.14 package facts, version notes, and Android setup steps.</td>
+          </tr>
+          <tr>
+            <td>Fantasy Points Guide</td>
+            <td><a href="https://come.app/fantasy-cricket/points/">https://come.app/fantasy-cricket/points/</a></td>
+            <td>Scoring overview for runs, wickets, catches, and captain multipliers.</td>
+          </tr>
+          <tr>
+            <td>IPL Matchday &amp; How to Play</td>
+            <td><a href="https://come.app/ipl/">come.app/ipl/</a> · <a href="https://come.app/how-to-play/">come.app/how-to-play/</a></td>
+            <td>Match selection, XI balance, lock deadlines, and contest preparation.</td>
+          </tr>
+          <tr>
+            <td>CLI Checksum Repo</td>
+            <td><a href="https://github.com/comeapp-official/come-apk-verify">comeapp-official/come-apk-verify</a></td>
+            <td>Python, Bash, and PowerShell scripts plus machine-readable <code>releases.json</code>.</td>
+          </tr>
+          <tr>
+            <td>Scoring Engine Repo</td>
+            <td><a href="https://github.com/comeapp-official/ipl-fantasy-scoring">comeapp-official/ipl-fantasy-scoring</a></td>
+            <td>T20 scoring rules JSON with Python &amp; Node.js engines and 100-credit validator.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-links">
+        <a href="https://come.app/">Come App Official Website</a>
+        <a href="https://come.app/app/">Come.apk v1.14 Setup</a>
+        <a href="https://come.app/fantasy-cricket/points/">Fantasy Points</a>
+        <a href="https://github.com/comeapp-official">GitHub (Verified)</a>
+        <a href="mailto:support@come.app">support@come.app</a>
+      </div>
+      <p style="margin:0;">18+ only. Skill-based fantasy cricket for eligible regions in India. Open-source utilities released under the MIT License.</p>
+    </div>
+  </footer>
+
+  <script>
+    const OFFICIAL_RELEASE = {
+      version: "1.14",
+      filename: "Come.apk",
+      sizeBytes: 3341020,
+      sha256: "ab4200ba081f53a1f2db32cf59dc6bc5045626a1b25264283dc8023b4122178c"
+    };
+
+    const dropzone = document.getElementById("dropzone");
+    const apkInput = document.getElementById("apkInput");
+    const verifyResult = document.getElementById("verifyResult");
+
+    function toHex(buffer) {
+      return Array.from(new Uint8Array(buffer)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function verifyApkFile(file) {
+      if (!file) return;
+      verifyResult.className = "status-box";
+      verifyResult.style.display = "block";
+      verifyResult.textContent = "Computing SHA-256 locally...";
+      try {
+        const buffer = await file.arrayBuffer();
+        const bytes = new Uint8Array(buffer);
+        const isZip = bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04;
+        const hashBuffer = await crypto.subtle.digest("SHA-256", buffer);
+        const sha256 = toHex(hashBuffer);
+        const sizeOk = file.size === OFFICIAL_RELEASE.sizeBytes;
+        const shaOk = sha256 === OFFICIAL_RELEASE.sha256;
+        const passed = isZip && sizeOk && shaOk;
+
+        verifyResult.className = "status-box " + (passed ? "ok" : "bad");
+        if (passed) {
+          verifyResult.innerHTML =
+            "<strong>VERIFIED: matches official Come.apk v" + OFFICIAL_RELEASE.version + "</strong><br>" +
+            "File: <code>" + file.name + "</code> (" + file.size.toLocaleString() + " bytes, valid ZIP/APK header)<br>" +
+            "SHA-256: <code>" + sha256 + "</code>";
+        } else {
+          const issues = [];
+          if (!isZip) issues.push("missing ZIP/APK magic header (PK\\x03\\x04)");
+          if (!sizeOk) issues.push("size mismatch (expected " + OFFICIAL_RELEASE.sizeBytes + " bytes, got " + file.size + ")");
+          if (!shaOk) issues.push("SHA-256 mismatch");
+          verifyResult.innerHTML =
+            "<strong>VERIFICATION FAILED: does not match official Come.apk v" + OFFICIAL_RELEASE.version + "</strong><br>" +
+            "Issues: " + issues.join("; ") + "<br>" +
+            "Observed SHA-256: <code>" + sha256 + "</code><br>" +
+            'Confirm official package specs at <a href="https://come.app/app/">come.app/app/</a>.';
+        }
+      } catch (err) {
+        verifyResult.className = "status-box bad";
+        verifyResult.textContent = "Unable to read file locally: " + err.message;
+      }
+    }
+
+    dropzone.addEventListener("click", () => apkInput.click());
+    dropzone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); apkInput.click(); }
+    });
+    apkInput.addEventListener("change", () => verifyApkFile(apkInput.files[0]));
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      verifyApkFile(e.dataTransfer.files[0]);
+    });
+
+    function oversToDecimal(val) {
+      const whole = Math.trunc(val);
+      const balls = Math.round((val - whole) * 10);
+      if (balls < 0 || balls > 5) return NaN;
+      return whole + balls / 6;
+    }
+
+    function computePoints() {
+      const role = document.getElementById("role").value;
+      const mult = Number(document.getElementById("mult").value) || 1;
+      const runs = Math.max(0, Number(document.getElementById("runs").value) || 0);
+      const balls = Math.max(0, Number(document.getElementById("balls").value) || 0);
+      const fours = Math.max(0, Number(document.getElementById("fours").value) || 0);
+      const sixes = Math.max(0, Number(document.getElementById("sixes").value) || 0);
+      const wickets = Math.max(0, Number(document.getElementById("wickets").value) || 0);
+      const lbw = Math.max(0, Number(document.getElementById("lbw").value) || 0);
+      const oversRaw = Math.max(0, Number(document.getElementById("overs").value) || 0);
+      const conceded = Math.max(0, Number(document.getElementById("conceded").value) || 0);
+      const maidens = Math.max(0, Number(document.getElementById("maidens").value) || 0);
+      const catches = Math.max(0, Number(document.getElementById("catches").value) || 0);
+      const stumpings = Math.max(0, Number(document.getElementById("stumpings").value) || 0);
+      const roDirect = Math.max(0, Number(document.getElementById("roDirect").value) || 0);
+
+      const xiPts = 4;
+      let batPts = runs + fours * 1 + sixes * 2;
+      if (runs >= 100) batPts += 16;
+      else if (runs >= 50) batPts += 8;
+      else if (runs >= 30) batPts += 4;
+
+      let srNote = "";
+      if (balls >= 10 && role !== "BOWL") {
+        const sr = Math.round((runs / balls) * 10000) / 100;
+        srNote = " (SR " + sr.toFixed(1) + ")";
+        if (sr > 170) batPts += 6;
+        else if (sr > 150) batPts += 4;
+        else if (sr >= 130) batPts += 2;
+        else if (sr >= 60 && sr <= 70) batPts -= 2;
+        else if (sr >= 50 && sr < 60) batPts -= 4;
+        else if (sr < 50) batPts -= 6;
+      }
+
+      let bowlPts = wickets * 25 + lbw * 8 + maidens * 12;
+      if (wickets >= 5) bowlPts += 16;
+      else if (wickets >= 4) bowlPts += 8;
+      else if (wickets >= 3) bowlPts += 4;
+
+      let econNote = "";
+      const decOvers = oversRaw > 0 ? oversToDecimal(oversRaw) : 0;
+      if (!Number.isNaN(decOvers) && decOvers >= 2) {
+        const econ = Math.round((conceded / decOvers) * 100) / 100;
+        econNote = " (Econ " + econ.toFixed(2) + ")";
+        if (econ < 5) bowlPts += 6;
+        else if (econ < 6) bowlPts += 4;
+        else if (econ <= 7) bowlPts += 2;
+        else if (econ >= 10 && econ <= 11) bowlPts -= 2;
+        else if (econ > 11 && econ <= 12) bowlPts -= 4;
+        else if (econ > 12) bowlPts -= 6;
+      }
+
+      const fieldPts = catches * 8 + (catches >= 3 ? 4 : 0) + stumpings * 12 + roDirect * 12;
+      const base = xiPts + batPts + bowlPts + fieldPts;
+      const finalPts = Math.round(base * mult * 100) / 100;
+
+      document.getElementById("totalPts").textContent = finalPts;
+      document.getElementById("breakdownText").innerHTML =
+        "<span>XI: <b>" + xiPts + "</b></span>" +
+        "<span>Batting: <b>" + batPts + "</b>" + srNote + "</span>" +
+        "<span>Bowling: <b>" + bowlPts + "</b>" + econNote + "</span>" +
+        "<span>Fielding: <b>" + fieldPts + "</b></span>" +
+        "<span>Base: <b>" + base + "</b> × " + mult + "x</span>";
+    }
+
+    const PRESETS = {
+      opener: { role: "BAT", mult: "1", runs: 54, balls: 30, fours: 5, sixes: 3, wickets: 0, lbw: 0, overs: 0, conceded: 0, maidens: 0, catches: 1, stumpings: 0, roDirect: 0 },
+      pacer: { role: "BOWL", mult: "1", runs: 0, balls: 0, fours: 0, sixes: 0, wickets: 3, lbw: 1, overs: 4.0, conceded: 22, maidens: 1, catches: 0, stumpings: 0, roDirect: 0 },
+      allrounder: { role: "AR", mult: "1.5", runs: 28, balls: 18, fours: 2, sixes: 1, wickets: 2, lbw: 0, overs: 4.0, conceded: 27, maidens: 0, catches: 1, stumpings: 0, roDirect: 0 },
+      reset: { role: "BAT", mult: "1", runs: 0, balls: 0, fours: 0, sixes: 0, wickets: 0, lbw: 0, overs: 0, conceded: 0, maidens: 0, catches: 0, stumpings: 0, roDirect: 0 }
+    };
+
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = PRESETS[btn.dataset.preset];
+        Object.entries(p).forEach(([k, v]) => { document.getElementById(k).value = v; });
+        computePoints();
+      });
+    });
+
+    document.querySelectorAll("#points-calc input, #points-calc select").forEach((el) => {
+      el.addEventListener("input", computePoints);
+      el.addEventListener("change", computePoints);
+    });
+    computePoints();
+  </script>
+</body>
+</html>

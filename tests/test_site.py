@@ -18,12 +18,15 @@ class PagesSiteTests(unittest.TestCase):
         self.assertEqual(len(blocks), 1)
         data = json.loads(blocks[0])
         self.assertEqual(data["@type"], "WebApplication")
+        self.assertEqual(data["publisher"]["name"], "COME APK")
         self.assertEqual(data["publisher"]["url"], "https://come.app/")
 
-        # Verify come.app links are present and clean
-        come_tags = re.findall(r'<a\b[^>]*href="https://come\.app[^"]*"[^>]*>', html)
-        self.assertGreaterEqual(len(come_tags), 5)
-        for tag in come_tags:
+        # Keep come.app links strictly restrained: exactly 4 unique contextual links, 0 nofollow
+        come_tags = re.findall(r'<a\b[^>]*href="(https://come\.app[^"]*)"[^>]*>', html)
+        raw_tags = re.findall(r'<a\b[^>]*href="https://come\.app[^"]*"[^>]*>', html)
+        self.assertEqual(len(come_tags), 4)
+        self.assertEqual(len(set(come_tags)), 4)
+        for tag in raw_tags:
             self.assertNotIn("nofollow", tag)
 
     def test_robots_and_sitemap(self) -> None:

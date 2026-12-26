@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Come App Open-Source Tools — Local Come.apk SHA-256 Verifier &amp; T20 Fantasy Points Calculator</title>
-  <meta name="description" content="Browser-local SHA-256 integrity verifier for Come.apk v1.14 and interactive T20 / IPL fantasy cricket points calculator maintained by Come App (come.app).">
+  <title>COME APK Open-Source Tools — Local APK SHA-256 Verifier &amp; T20 Points Calculator</title>
+  <meta name="description" content="Browser-local SHA-256 integrity verifier for Come.apk v1.14 and interactive T20 / IPL fantasy cricket points calculator.">
   <link rel="canonical" href="https://comeapp-official.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Come App Open-Source Tools — APK Verifier &amp; T20 Points Calculator">
+  <meta property="og:title" content="COME APK Open-Source Tools — Local APK Verifier &amp; T20 Points Calculator">
   <meta property="og:description" content="Verify Come.apk v1.14 SHA-256 checksums locally in your browser without uploading files, and calculate T20 / IPL fantasy cricket points.">
   <meta property="og:url" content="https://comeapp-official.github.io/">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Come App Verification & T20 Scoring Tools",
+    "name": "COME APK Verification & T20 Scoring Tools",
     "url": "https://comeapp-official.github.io/",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any",
@@ -175,13 +175,16 @@
     .total-pts { font-size: 1.7rem; font-weight: 700; color: var(--ink); }
     .breakdown { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.88rem; color: var(--muted); }
     .breakdown b { color: var(--ink); }
-    table.links-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    table.links-table th, table.links-table td {
-      text-align: left;
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
+    pre.cli-block {
+      margin: 12px 0 0;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      overflow-x: auto;
     }
-    table.links-table th { color: var(--muted); font-weight: 600; font-size: 0.84rem; }
     footer {
       border-top: 1px solid var(--border);
       margin-top: 32px;
@@ -195,13 +198,12 @@
 <body>
   <header>
     <div class="wrap nav">
-      <div class="brand">Come App Open-Source Tools <span>comeapp-official</span></div>
+      <div class="brand">COME APK Open-Source Tools <span>comeapp-official</span></div>
       <nav class="nav-links" aria-label="Primary">
         <a href="#apk-verify">APK SHA-256 Verifier</a>
         <a href="#points-calc">T20 Points Calculator</a>
-        <a href="#references">Official References</a>
-        <a href="https://github.com/comeapp-official">GitHub Org</a>
-        <a href="https://come.app/">come.app</a>
+        <a href="#cli-tools">CLI &amp; Libraries</a>
+        <a href="https://github.com/comeapp-official">GitHub</a>
       </nav>
     </div>
   </header>
@@ -225,8 +227,8 @@
       <h2>1. Local <code>Come.apk</code> SHA-256 Verifier</h2>
       <p class="lead">
         Drop or select your downloaded <code>Come.apk</code> to check its exact byte size, ZIP/APK header, and
-        <code>SHA-256</code> digest entirely inside your browser. Official package notes and download instructions live at
-        <a href="https://come.app/app/">come.app/app/</a>, and command-line verifiers are published in
+        <code>SHA-256</code> digest entirely inside your browser. Official package facts live on the
+        <a href="https://come.app/app/">COME APK v1.14 setup</a> page, and command-line verifiers are published in
         <a href="https://github.com/comeapp-official/come-apk-verify">comeapp-official/come-apk-verify</a>.
       </p>
 
@@ -251,8 +253,8 @@
       <p class="lead">
         Interactive scoring engine matching the standardized JSON rules in
         <a href="https://github.com/comeapp-official/ipl-fantasy-scoring">comeapp-official/ipl-fantasy-scoring</a>.
-        Read the scoring guide at <a href="https://come.app/fantasy-cricket/points/">come.app/fantasy-cricket/points/</a>
-        and IPL matchday guidance at <a href="https://come.app/ipl/">come.app/ipl/</a>.
+        Read the <a href="https://come.app/fantasy-cricket/points/">fantasy cricket points guide</a>
+        and <a href="https://come.app/ipl/">IPL matchday overview</a> for contest rules.
       </p>
 
       <div class="preset-row">
@@ -301,55 +303,27 @@
       </div>
     </section>
 
-    <section class="card" id="references">
-      <h2>3. Official Come App References &amp; Repositories</h2>
-      <table class="links-table">
-        <thead>
-          <tr><th>Resource</th><th>Destination</th><th>Description</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Official Portal</td>
-            <td><a href="https://come.app/">https://come.app/</a></td>
-            <td>Primary home for Come App fantasy cricket in India.</td>
-          </tr>
-          <tr>
-            <td>Official APK Guide</td>
-            <td><a href="https://come.app/app/">https://come.app/app/</a></td>
-            <td>Come.apk v1.14 package facts, version notes, and Android setup steps.</td>
-          </tr>
-          <tr>
-            <td>Fantasy Points Guide</td>
-            <td><a href="https://come.app/fantasy-cricket/points/">https://come.app/fantasy-cricket/points/</a></td>
-            <td>Scoring overview for runs, wickets, catches, and captain multipliers.</td>
-          </tr>
-          <tr>
-            <td>IPL Matchday &amp; How to Play</td>
-            <td><a href="https://come.app/ipl/">come.app/ipl/</a> · <a href="https://come.app/how-to-play/">come.app/how-to-play/</a></td>
-            <td>Match selection, XI balance, lock deadlines, and contest preparation.</td>
-          </tr>
-          <tr>
-            <td>CLI Checksum Repo</td>
-            <td><a href="https://github.com/comeapp-official/come-apk-verify">comeapp-official/come-apk-verify</a></td>
-            <td>Python, Bash, and PowerShell scripts plus machine-readable <code>releases.json</code>.</td>
-          </tr>
-          <tr>
-            <td>Scoring Engine Repo</td>
-            <td><a href="https://github.com/comeapp-official/ipl-fantasy-scoring">comeapp-official/ipl-fantasy-scoring</a></td>
-            <td>T20 scoring rules JSON with Python &amp; Node.js engines and 100-credit validator.</td>
-          </tr>
-        </tbody>
-      </table>
+    <section class="card" id="cli-tools">
+      <h2>3. Command-Line &amp; Open-Source Packages</h2>
+      <p class="lead">
+        Both utilities above are backed by MIT-licensed, zero-dependency repositories with automated test suites on GitHub:
+        <a href="https://github.com/comeapp-official/come-apk-verify">come-apk-verify</a> (Python, Bash, PowerShell) and
+        <a href="https://github.com/comeapp-official/ipl-fantasy-scoring">ipl-fantasy-scoring</a> (JSON rules, Python, Node.js).
+      </p>
+      <pre class="cli-block"># Verify a downloaded Come.apk on macOS / Linux / Windows
+python3 verify_apk.py /path/to/Come.apk
+
+# Score a sample 11-player T20 fantasy XI
+PYTHONPATH=python python3 -m fantasy_scoring.cli examples/sample-t20-match.json</pre>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
       <div class="foot-links">
-        <a href="https://come.app/">Official Website</a>
-        <a href="https://come.app/app/">COME APK v1.14 setup</a>
-        <a href="https://come.app/fantasy-cricket/points/">Fantasy Points</a>
         <a href="https://github.com/comeapp-official">GitHub (Verified)</a>
+        <a href="https://github.com/comeapp-official/come-apk-verify">come-apk-verify</a>
+        <a href="https://github.com/comeapp-official/ipl-fantasy-scoring">ipl-fantasy-scoring</a>
         <a href="mailto:support@come.app">support@come.app</a>
       </div>
       <p style="margin:0;">18+ only. Skill-based fantasy cricket for eligible regions in India. Open-source utilities released under the MIT License.</p>
@@ -402,7 +376,7 @@
             "<strong>VERIFICATION FAILED: does not match official Come.apk v" + OFFICIAL_RELEASE.version + "</strong><br>" +
             "Issues: " + issues.join("; ") + "<br>" +
             "Observed SHA-256: <code>" + sha256 + "</code><br>" +
-            'Confirm official package specs at <a href="https://come.app/app/">come.app/app/</a>.';
+            "Confirm official package specs on come.app/app/.";
         }
       } catch (err) {
         verifyResult.className = "status-box bad";
